@@ -1,6 +1,14 @@
-# CreditLens – SME Credit Analysis (Streamlit)
+# CreditLens v2 - SME Credit Analysis (Streamlit)
 
-Educational prototype that computes Current Ratio, Debt-to-Equity, Interest Coverage and DSCR from annual figures.
+Educational prototype for SME credit appraisal.
+
+**Features**
+- Multi-year inputs (1-5 years) in an editable table
+- Excel/CSV upload to auto-fill (template included: `creditlens_template.xlsx`)
+- Ratios with ratings: Current Ratio, Debt-to-Equity, Interest Coverage, DSCR
+- Trend analysis across years
+- MPBF: Tandon Method 1 & 2, Chore Method 3
+- PDF credit appraisal report + CSV download
 
 ## Run locally
 ```
@@ -8,8 +16,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy (free) on Streamlit Community Cloud
-1. Create a GitHub repo (e.g. `creditlens`) and upload `app.py`, `requirements.txt`, `README.md`.
-2. Go to https://share.streamlit.io and sign in with GitHub.
-3. Click **Create app** → choose your repo, branch `main`, main file `app.py`.
-4. Click **Deploy** – you get a shareable `https://<name>.streamlit.app` link.
+## Update the live app
+Replace `app.py` and `requirements.txt` in your GitHub repo (Add file -> Upload files -> Commit changes).
+Streamlit Cloud redeploys automatically in a minute or two.
