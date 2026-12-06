@@ -10,6 +10,7 @@ Features
 """
 
 import io
+import os
 import re
 from datetime import date
 from xml.sax.saxutils import escape
@@ -482,7 +483,18 @@ def build_pdf(borrower, prepared_by, cur, labels, df, ratio_df, year, lines, ove
 # Streamlit UI
 # ----------------------------------------------------------------------------
 def main():
-    st.set_page_config(page_title="CreditLens | SME Credit Analysis", page_icon="📊", layout="wide")
+    logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png")
+    has_logo = os.path.exists(logo_path)
+    st.set_page_config(
+        page_title="CreditLens | SME Credit Analysis",
+        page_icon=logo_path if has_logo else "📊",  # browser-tab icon
+        layout="wide",
+    )
+    if has_logo:
+        try:
+            st.logo(logo_path)  # logo shown at the top-left of the app
+        except Exception:
+            pass
     ss = st.session_state
 
     st.markdown(
